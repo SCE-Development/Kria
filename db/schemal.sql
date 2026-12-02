@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
-    embedding BLOB NOT NULL,
+    embedding BLOB NOT NULL CHECK (length(embedding) = 2048),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
